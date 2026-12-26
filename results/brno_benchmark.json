@@ -1,0 +1,195 @@
+{
+  "full_position_cv": {
+    "LDPL Global (OLS)": {
+      "RMSE": 6.69,
+      "MAE": 5.35,
+      "MedAE": 4.68,
+      "within_5db_pct": 54.0
+    },
+    "LDPL Per-GW (OLS)": {
+      "RMSE": 5.81,
+      "MAE": 4.39,
+      "MedAE": 3.42,
+      "within_5db_pct": 65.3
+    },
+    "Bitterling k-NN (k=7)": {
+      "RMSE": 5.49,
+      "MAE": 4.07,
+      "MedAE": 3.02,
+      "within_5db_pct": 69.6
+    },
+    "Bitterling k-NN (k=31)": {
+      "RMSE": 5.85,
+      "MAE": 4.36,
+      "MedAE": 3.34,
+      "within_5db_pct": 65.9
+    },
+    "Bitterling YDF-RF (11 feat)": {
+      "RMSE": 5.52,
+      "MAE": 4.14,
+      "MedAE": 3.22,
+      "within_5db_pct": 68.6
+    },
+    "DeepLoRa Bi-LSTM (re-impl)": {
+      "RMSE": 5.78,
+      "MAE": 4.32,
+      "MedAE": 3.4,
+      "within_5db_pct": 67.0
+    },
+    "GeoLoRA Stage 1 (Physical)": {
+      "RMSE": 5.83,
+      "MAE": 4.41,
+      "MedAE": 3.44,
+      "within_5db_pct": 65.1
+    },
+    "GeoLoRA Stage 1+2 (+ Ridge)": {
+      "RMSE": 5.69,
+      "MAE": 4.32,
+      "MedAE": 3.42,
+      "within_5db_pct": 66.3
+    },
+    "GeoLoRA Stage 1+3 (+ GP)": {
+      "RMSE": 5.2,
+      "MAE": 3.88,
+      "MedAE": 2.95,
+      "within_5db_pct": 71.5
+    },
+    "GeoLoRA Full 3-Stage": {
+      "RMSE": 5.24,
+      "MAE": 3.91,
+      "MedAE": 2.99,
+      "within_5db_pct": 71.9,
+      "CI90_cov_pct": 85.0
+    }
+  },
+  "learning_curve": {
+    "25": {
+      "LDPL Per-GW (OLS)": {
+        "RMSE": 7.32,
+        "MAE": 5.22,
+        "MedAE": 3.9,
+        "within_5db_pct": 59.9
+      },
+      "Bitterling k-NN (k=31)": {
+        "RMSE": 7.53,
+        "MAE": 5.97,
+        "MedAE": 5.12,
+        "within_5db_pct": 48.9
+      },
+      "Bitterling YDF-RF (11 feat)": {
+        "RMSE": 6.28,
+        "MAE": 4.78,
+        "MedAE": 3.83,
+        "within_5db_pct": 62.5
+      },
+      "DeepLoRa Bi-LSTM (re-impl)": {
+        "RMSE": 6.45,
+        "MAE": 4.87,
+        "MedAE": 3.82,
+        "within_5db_pct": 61.1
+      },
+      "GeoLoRA Full 3-Stage": {
+        "RMSE": 6.62,
+        "MAE": 4.82,
+        "MedAE": 3.61,
+        "within_5db_pct": 63.9
+      }
+    },
+    "50": {
+      "LDPL Per-GW (OLS)": {
+        "RMSE": 6.64,
+        "MAE": 4.83,
+        "MedAE": 3.64,
+        "within_5db_pct": 63.2
+      },
+      "Bitterling k-NN (k=31)": {
+        "RMSE": 7.01,
+        "MAE": 5.38,
+        "MedAE": 4.45,
+        "within_5db_pct": 55.9
+      },
+      "Bitterling YDF-RF (11 feat)": {
+        "RMSE": 5.96,
+        "MAE": 4.52,
+        "MedAE": 3.49,
+        "within_5db_pct": 65.9
+      },
+      "DeepLoRa Bi-LSTM (re-impl)": {
+        "RMSE": 6.13,
+        "MAE": 4.69,
+        "MedAE": 3.72,
+        "within_5db_pct": 63.1
+      },
+      "GeoLoRA Full 3-Stage": {
+        "RMSE": 6.25,
+        "MAE": 4.53,
+        "MedAE": 3.41,
+        "within_5db_pct": 64.7
+      }
+    },
+    "100": {
+      "LDPL Per-GW (OLS)": {
+        "RMSE": 5.93,
+        "MAE": 4.49,
+        "MedAE": 3.42,
+        "within_5db_pct": 65.2
+      },
+      "Bitterling k-NN (k=31)": {
+        "RMSE": 6.38,
+        "MAE": 4.8,
+        "MedAE": 3.81,
+        "within_5db_pct": 61.3
+      },
+      "Bitterling YDF-RF (11 feat)": {
+        "RMSE": 5.75,
+        "MAE": 4.33,
+        "MedAE": 3.25,
+        "within_5db_pct": 67.1
+      },
+      "DeepLoRa Bi-LSTM (re-impl)": {
+        "RMSE": 6.0,
+        "MAE": 4.57,
+        "MedAE": 3.67,
+        "within_5db_pct": 63.8
+      },
+      "GeoLoRA Full 3-Stage": {
+        "RMSE": 5.57,
+        "MAE": 4.15,
+        "MedAE": 3.1,
+        "within_5db_pct": 69.1
+      }
+    },
+    "150": {
+      "LDPL Per-GW (OLS)": {
+        "RMSE": 5.85,
+        "MAE": 4.43,
+        "MedAE": 3.44,
+        "within_5db_pct": 65.5
+      },
+      "Bitterling k-NN (k=31)": {
+        "RMSE": 6.12,
+        "MAE": 4.57,
+        "MedAE": 3.65,
+        "within_5db_pct": 63.6
+      },
+      "Bitterling YDF-RF (11 feat)": {
+        "RMSE": 5.58,
+        "MAE": 4.22,
+        "MedAE": 3.28,
+        "within_5db_pct": 68.2
+      },
+      "DeepLoRa Bi-LSTM (re-impl)": {
+        "RMSE": 5.8,
+        "MAE": 4.44,
+        "MedAE": 3.54,
+        "within_5db_pct": 65.0
+      },
+      "GeoLoRA Full 3-Stage": {
+        "RMSE": 5.34,
+        "MAE": 4.0,
+        "MedAE": 3.06,
+        "within_5db_pct": 71.1
+      }
+    }
+  }
+}

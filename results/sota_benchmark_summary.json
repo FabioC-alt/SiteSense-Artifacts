@@ -1,0 +1,589 @@
+{
+  "dataset": {
+    "positions": 26,
+    "gateways": 18,
+    "uncensored": 178,
+    "censored": 169,
+    "total_links": 347
+  },
+  "lopo_summary": {
+    "T1: LDPL Global (OLS)": {
+      "RMSE": 4.64,
+      "MAE": 3.35,
+      "MedAE": 2.46,
+      "P90": 7.04,
+      "Bias": -0.0,
+      "within_3db_pct": 57.9,
+      "within_5db_pct": 75.3
+    },
+    "T1: LDPL Per-GW (OLS)": {
+      "RMSE": 4.0,
+      "MAE": 2.88,
+      "MedAE": 2.13,
+      "P90": 5.64,
+      "Bias": -0.03,
+      "within_3db_pct": 62.4,
+      "within_5db_pct": 83.7
+    },
+    "T1: Okumura-Hata (Raw)": {
+      "RMSE": 11.25,
+      "MAE": 9.17,
+      "MedAE": 8.09,
+      "P90": 18.76,
+      "Bias": -0.59,
+      "within_3db_pct": 21.3,
+      "within_5db_pct": 34.8
+    },
+    "T1: Okumura-Hata (Calibrated)": {
+      "RMSE": 11.38,
+      "MAE": 9.25,
+      "MedAE": 8.27,
+      "P90": 19.03,
+      "Bias": -0.04,
+      "within_3db_pct": 19.7,
+      "within_5db_pct": 36.0
+    },
+    "T1: COST-231 Hata (Raw)": {
+      "RMSE": 11.65,
+      "MAE": 9.41,
+      "MedAE": 8.27,
+      "P90": 18.37,
+      "Bias": -3.08,
+      "within_3db_pct": 20.8,
+      "within_5db_pct": 31.5
+    },
+    "T1: COST-231 Hata (Calibrated)": {
+      "RMSE": 11.38,
+      "MAE": 9.25,
+      "MedAE": 8.27,
+      "P90": 19.03,
+      "Bias": -0.04,
+      "within_3db_pct": 19.7,
+      "within_5db_pct": 36.0
+    },
+    "T1: Terrain-Only DEM (OLS)": {
+      "RMSE": 4.0,
+      "MAE": 2.82,
+      "MedAE": 2.01,
+      "P90": 5.72,
+      "Bias": -0.03,
+      "within_3db_pct": 64.0,
+      "within_5db_pct": 86.5
+    },
+    "T2: ITU-R P.526 3D (Raw)": {
+      "RMSE": 14.01,
+      "MAE": 11.47,
+      "MedAE": 10.62,
+      "P90": 22.82,
+      "Bias": -10.28,
+      "within_3db_pct": 19.7,
+      "within_5db_pct": 29.8
+    },
+    "T2: ITU-R P.526 3D (Calibrated)": {
+      "RMSE": 9.61,
+      "MAE": 8.18,
+      "MedAE": 8.05,
+      "P90": 14.34,
+      "Bias": -0.02,
+      "within_3db_pct": 19.1,
+      "within_5db_pct": 30.3
+    },
+    "T3: Callebaut Pure Tobit (Global)": {
+      "RMSE": 4.94,
+      "MAE": 3.54,
+      "MedAE": 2.72,
+      "P90": 7.74,
+      "Bias": -1.65,
+      "within_3db_pct": 54.5,
+      "within_5db_pct": 79.2
+    },
+    "T3: Multi-GW Tobit (No Clutter)": {
+      "RMSE": 4.28,
+      "MAE": 3.0,
+      "MedAE": 2.26,
+      "P90": 6.31,
+      "Bias": -1.06,
+      "within_3db_pct": 60.1,
+      "within_5db_pct": 81.5
+    },
+    "T5: Pure RF (Coords+Dist)": {
+      "RMSE": 3.9,
+      "MAE": 2.74,
+      "MedAE": 2.08,
+      "P90": 5.81,
+      "Bias": 0.04,
+      "within_3db_pct": 68.5,
+      "within_5db_pct": 84.8
+    },
+    "T5: Pure RF (14 3D + GW)": {
+      "RMSE": 3.6,
+      "MAE": 2.51,
+      "MedAE": 1.72,
+      "P90": 4.96,
+      "Bias": -0.02,
+      "within_3db_pct": 72.5,
+      "within_5db_pct": 89.9
+    },
+    "T5: Pure GBR (14 3D + GW)": {
+      "RMSE": 3.56,
+      "MAE": 2.5,
+      "MedAE": 1.89,
+      "P90": 5.32,
+      "Bias": -0.03,
+      "within_3db_pct": 69.7,
+      "within_5db_pct": 88.8
+    },
+    "T5: Pure SVR (14 3D + GW)": {
+      "RMSE": 3.47,
+      "MAE": 2.43,
+      "MedAE": 1.74,
+      "P90": 5.48,
+      "Bias": -0.37,
+      "within_3db_pct": 70.2,
+      "within_5db_pct": 87.6
+    },
+    "T5: Pure MLP-ANN (14 3D + GW)": {
+      "RMSE": 16.71,
+      "MAE": 13.3,
+      "MedAE": 11.15,
+      "P90": 28.8,
+      "Bias": 3.27,
+      "within_3db_pct": 14.6,
+      "within_5db_pct": 21.3
+    },
+    "T5: Pure k-NN (14 3D + GW)": {
+      "RMSE": 3.73,
+      "MAE": 2.67,
+      "MedAE": 1.78,
+      "P90": 5.94,
+      "Bias": 0.09,
+      "within_3db_pct": 67.4,
+      "within_5db_pct": 83.1
+    },
+    "T5: Direct Ridge (No Tobit)": {
+      "RMSE": 3.82,
+      "MAE": 2.85,
+      "MedAE": 2.23,
+      "P90": 5.32,
+      "Bias": -0.04,
+      "within_3db_pct": 66.3,
+      "within_5db_pct": 87.6
+    },
+    "T6: OLS (Per-GW + Elev + Clutter)": {
+      "RMSE": 3.95,
+      "MAE": 2.83,
+      "MedAE": 2.03,
+      "P90": 5.47,
+      "Bias": -0.02,
+      "within_3db_pct": 61.8,
+      "within_5db_pct": 86.5
+    },
+    "T6: Tobit (Raw Covariates)": {
+      "RMSE": 6.54,
+      "MAE": 5.04,
+      "MedAE": 3.65,
+      "P90": 11.23,
+      "Bias": -0.92,
+      "within_3db_pct": 41.6,
+      "within_5db_pct": 64.0
+    },
+    "T6: Stage 1 Tobit (Normalized)": {
+      "RMSE": 4.35,
+      "MAE": 3.11,
+      "MedAE": 2.37,
+      "P90": 6.26,
+      "Bias": -0.96,
+      "within_3db_pct": 62.4,
+      "within_5db_pct": 83.1
+    },
+    "T6: Stage 1 + Stage 3 (Tobit + GP)": {
+      "RMSE": 3.99,
+      "MAE": 2.72,
+      "MedAE": 1.67,
+      "P90": 5.85,
+      "Bias": -0.32,
+      "within_3db_pct": 69.7,
+      "within_5db_pct": 85.4,
+      "cov90_pct": 92.7,
+      "ci90_width_db": 13.63
+    },
+    "T6: Stage 1 + Stage 2 (Tobit + Ridge)": {
+      "RMSE": 4.0,
+      "MAE": 2.9,
+      "MedAE": 2.2,
+      "P90": 5.89,
+      "Bias": -0.12,
+      "within_3db_pct": 63.5,
+      "within_5db_pct": 85.4
+    },
+    "GeoLoRA (3-Stage: Tobit + Ridge + GP)": {
+      "RMSE": 3.77,
+      "MAE": 2.6,
+      "MedAE": 1.67,
+      "P90": 5.61,
+      "Bias": -0.1,
+      "within_3db_pct": 70.2,
+      "within_5db_pct": 86.0,
+      "cov90_pct": 92.1,
+      "ci90_width_db": 12.91
+    }
+  },
+  "timings_ms_per_link": {
+    "T1: LDPL Global (OLS)": 0.007,
+    "T1: LDPL Per-GW (OLS)": 0.0005,
+    "T1: Okumura-Hata (Raw)": 0.0041,
+    "T1: Okumura-Hata (Calibrated)": 0.0041,
+    "T1: COST-231 Hata (Raw)": 0.0032,
+    "T1: COST-231 Hata (Calibrated)": 0.0032,
+    "T1: Terrain-Only DEM (OLS)": 0.0003,
+    "T2: ITU-R P.526 3D (Raw)": 0.0074,
+    "T2: ITU-R P.526 3D (Calibrated)": 0.0074,
+    "T3: Callebaut Pure Tobit (Global)": 0.0003,
+    "T3: Multi-GW Tobit (No Clutter)": 0.0117,
+    "T5: Pure RF (Coords+Dist)": 1.402,
+    "T5: Pure RF (14 3D + GW)": 1.4093,
+    "T5: Pure GBR (14 3D + GW)": 0.2868,
+    "T5: Pure SVR (14 3D + GW)": 0.2255,
+    "T5: Pure MLP-ANN (14 3D + GW)": 0.2751,
+    "T5: Pure k-NN (14 3D + GW)": 0.9711,
+    "T5: Direct Ridge (No Tobit)": 0.2413,
+    "T6: OLS (Per-GW + Elev + Clutter)": 0.0005,
+    "T6: Tobit (Raw Covariates)": 0.0145,
+    "T6: Stage 1 Tobit (Normalized)": 0.0034,
+    "T6: Stage 1 + Stage 3 (Tobit + GP)": 0.7641,
+    "T6: Stage 1 + Stage 2 (Tobit + Ridge)": 0.018,
+    "GeoLoRA (3-Stage: Tobit + Ridge + GP)": 0.8096
+  },
+  "t5_random_5fold": {
+    "Pure RF (14 3D + GW)": {
+      "RMSE": 3.72,
+      "MAE": 2.56,
+      "MedAE": 1.97,
+      "P90": 5.36,
+      "Bias": 0.04,
+      "within_3db_pct": 74.2,
+      "within_5db_pct": 88.8
+    },
+    "Pure GBR (14 3D + GW)": {
+      "RMSE": 3.68,
+      "MAE": 2.59,
+      "MedAE": 1.9,
+      "P90": 5.49,
+      "Bias": 0.19,
+      "within_3db_pct": 72.5,
+      "within_5db_pct": 87.6
+    },
+    "Pure SVR (14 3D + GW)": {
+      "RMSE": 3.5,
+      "MAE": 2.49,
+      "MedAE": 1.77,
+      "P90": 5.38,
+      "Bias": -0.22,
+      "within_3db_pct": 69.7,
+      "within_5db_pct": 87.1
+    },
+    "Pure MLP-ANN (14 3D + GW)": {
+      "RMSE": 16.69,
+      "MAE": 12.98,
+      "MedAE": 11.24,
+      "P90": 27.04,
+      "Bias": 3.57,
+      "within_3db_pct": 15.7,
+      "within_5db_pct": 29.2
+    },
+    "Pure k-NN (14 3D + GW)": {
+      "RMSE": 3.85,
+      "MAE": 2.76,
+      "MedAE": 1.76,
+      "P90": 6.42,
+      "Bias": 0.15,
+      "within_3db_pct": 67.4,
+      "within_5db_pct": 81.5
+    },
+    "GeoLoRA (3-Stage)": {
+      "RMSE": 3.65,
+      "MAE": 2.58,
+      "MedAE": 1.75,
+      "P90": 5.5,
+      "Bias": 0.14,
+      "within_3db_pct": 71.3,
+      "within_5db_pct": 86.0
+    }
+  },
+  "t5_logo_cv": {
+    "Pure RF (14 3D + GW)": {
+      "RMSE": 4.72,
+      "MAE": 3.61,
+      "MedAE": 2.9,
+      "P90": 7.14,
+      "Bias": -0.41,
+      "within_3db_pct": 52.8,
+      "within_5db_pct": 78.1
+    },
+    "Pure GBR (14 3D + GW)": {
+      "RMSE": 4.69,
+      "MAE": 3.61,
+      "MedAE": 2.93,
+      "P90": 7.47,
+      "Bias": -0.26,
+      "within_3db_pct": 50.0,
+      "within_5db_pct": 78.1
+    },
+    "Pure SVR (14 3D + GW)": {
+      "RMSE": 5.07,
+      "MAE": 3.88,
+      "MedAE": 3.12,
+      "P90": 7.59,
+      "Bias": -0.49,
+      "within_3db_pct": 47.2,
+      "within_5db_pct": 74.2
+    },
+    "Pure MLP-ANN (14 3D + GW)": {
+      "RMSE": 29.12,
+      "MAE": 25.23,
+      "MedAE": 24.2,
+      "P90": 46.58,
+      "Bias": 22.48,
+      "within_3db_pct": 3.9,
+      "within_5db_pct": 6.7
+    },
+    "Pure k-NN (14 3D + GW)": {
+      "RMSE": 5.05,
+      "MAE": 3.68,
+      "MedAE": 2.37,
+      "P90": 7.6,
+      "Bias": -0.31,
+      "within_3db_pct": 57.3,
+      "within_5db_pct": 73.0
+    },
+    "GeoLoRA (3-Stage)": {
+      "RMSE": 5.9,
+      "MAE": 4.27,
+      "MedAE": 3.12,
+      "P90": 9.91,
+      "Bias": -2.33,
+      "within_3db_pct": 48.3,
+      "within_5db_pct": 69.1
+    }
+  },
+  "t6_distance_breakdown": [
+    {
+      "band": "< 500 m",
+      "n": 18,
+      "prod_RMSE": 5.21,
+      "prod_MAE": 4.3,
+      "full_RMSE": 5.15,
+      "full_MAE": 4.22,
+      "mae_gain": -0.08
+    },
+    {
+      "band": "0.5-1 km",
+      "n": 37,
+      "prod_RMSE": 3.74,
+      "prod_MAE": 2.89,
+      "full_RMSE": 3.68,
+      "full_MAE": 2.78,
+      "mae_gain": -0.11
+    },
+    {
+      "band": "1-2 km",
+      "n": 52,
+      "prod_RMSE": 3.64,
+      "prod_MAE": 2.4,
+      "full_RMSE": 3.62,
+      "full_MAE": 2.34,
+      "mae_gain": -0.06
+    },
+    {
+      "band": "2-5 km",
+      "n": 64,
+      "prod_RMSE": 3.98,
+      "prod_MAE": 2.41,
+      "full_RMSE": 3.54,
+      "full_MAE": 2.28,
+      "mae_gain": -0.13
+    },
+    {
+      "band": "> 5 km",
+      "n": 7,
+      "prod_RMSE": 4.06,
+      "prod_MAE": 2.95,
+      "full_RMSE": 3.0,
+      "full_MAE": 2.4,
+      "mae_gain": -0.55
+    }
+  ],
+  "t8_network_planning": {
+    "126dB": {
+      "LDPL Global (OLS)": {
+        "FPR_pct": 25.2,
+        "Precision_pct": 33.0,
+        "Recall_pct": 53.8,
+        "F1_pct": 40.9,
+        "ROC_AUC": 0.693,
+        "site_TP": 25,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      },
+      "Okumura-Hata (Cal.)": {
+        "FPR_pct": 21.6,
+        "Precision_pct": 41.9,
+        "Recall_pct": 67.7,
+        "F1_pct": 51.8,
+        "ROC_AUC": 0.8,
+        "site_TP": 24,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      },
+      "Pure ML: RF (14 3D)": {
+        "FPR_pct": 9.6,
+        "Precision_pct": 59.1,
+        "Recall_pct": 60.0,
+        "F1_pct": 59.5,
+        "ROC_AUC": 0.875,
+        "site_TP": 26,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      },
+      "GeoLoRA (Point Est.)": {
+        "FPR_pct": 11.3,
+        "Precision_pct": 60.0,
+        "Recall_pct": 73.8,
+        "F1_pct": 66.2,
+        "ROC_AUC": 0.904,
+        "site_TP": 26,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      },
+      "GeoLoRA (Risk-Aware CI90)": {
+        "FPR_pct": 0.0,
+        "Precision_pct": 100.0,
+        "Recall_pct": 18.5,
+        "F1_pct": 31.2,
+        "ROC_AUC": 0.906,
+        "site_TP": 12,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      }
+    },
+    "130dB": {
+      "LDPL Global (OLS)": {
+        "FPR_pct": 99.0,
+        "Precision_pct": 41.0,
+        "Recall_pct": 99.3,
+        "F1_pct": 58.0,
+        "ROC_AUC": 0.547,
+        "site_TP": 26,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      },
+      "Okumura-Hata (Cal.)": {
+        "FPR_pct": 40.5,
+        "Precision_pct": 51.7,
+        "Recall_pct": 62.7,
+        "F1_pct": 56.7,
+        "ROC_AUC": 0.653,
+        "site_TP": 25,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      },
+      "Pure ML: RF (14 3D)": {
+        "FPR_pct": 98.0,
+        "Precision_pct": 41.4,
+        "Recall_pct": 100.0,
+        "F1_pct": 58.6,
+        "ROC_AUC": 0.781,
+        "site_TP": 26,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      },
+      "GeoLoRA (Point Est.)": {
+        "FPR_pct": 37.6,
+        "Precision_pct": 63.3,
+        "Recall_pct": 93.7,
+        "F1_pct": 75.6,
+        "ROC_AUC": 0.871,
+        "site_TP": 26,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      },
+      "GeoLoRA (Risk-Aware CI90)": {
+        "FPR_pct": 1.5,
+        "Precision_pct": 91.7,
+        "Recall_pct": 23.2,
+        "F1_pct": 37.1,
+        "ROC_AUC": 0.871,
+        "site_TP": 24,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      }
+    },
+    "134dB": {
+      "LDPL Global (OLS)": {
+        "FPR_pct": 100.0,
+        "Precision_pct": 51.3,
+        "Recall_pct": 100.0,
+        "F1_pct": 67.8,
+        "ROC_AUC": 0.586,
+        "site_TP": 26,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      },
+      "Okumura-Hata (Cal.)": {
+        "FPR_pct": 44.4,
+        "Precision_pct": 63.1,
+        "Recall_pct": 71.9,
+        "F1_pct": 67.2,
+        "ROC_AUC": 0.69,
+        "site_TP": 25,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      },
+      "Pure ML: RF (14 3D)": {
+        "FPR_pct": 100.0,
+        "Precision_pct": 51.3,
+        "Recall_pct": 100.0,
+        "F1_pct": 67.8,
+        "ROC_AUC": 0.721,
+        "site_TP": 26,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      },
+      "GeoLoRA (Point Est.)": {
+        "FPR_pct": 76.3,
+        "Precision_pct": 57.6,
+        "Recall_pct": 98.3,
+        "F1_pct": 72.6,
+        "ROC_AUC": 0.835,
+        "site_TP": 26,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      },
+      "GeoLoRA (Risk-Aware CI90)": {
+        "FPR_pct": 12.4,
+        "Precision_pct": 82.8,
+        "Recall_pct": 56.7,
+        "F1_pct": 67.3,
+        "ROC_AUC": 0.838,
+        "site_TP": 26,
+        "site_Pos": 26,
+        "site_FP": 0,
+        "site_Neg": 0
+      }
+    }
+  }
+}

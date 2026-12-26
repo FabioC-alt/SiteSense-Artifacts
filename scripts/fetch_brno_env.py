@@ -1,0 +1,140 @@
+#!/usr/bin/env python
+"""
+benchmarks/brno_sota/fetch_brno_env.py
+======================================
+1. Extracts unique Brno sensor positions (291) & gateways (38) from
+   exportMessages_2019 LoRaWAN_CRA_1527_with_device_position.json.
+2. Fetches terrain elevation ASL (m) from Open-Meteo Elevation API (Copernicus DEM).
+3. Fetches 3D building footprints + heights for Brno from Overpass API.
+"""
+
+import json
+import os
+import urllib.parse
+import urllib.request
+from shapely.geometry import Polygon, mapping
+
+BASE_DIR = os.path.dirname(__file__)
+JSON_PATH = os.path.join(BASE_DIR, "exportMessages_2019 LoRaWAN_CRA_1527_with_device_position.json")
+ELEV_OUT = os.path.join(BASE_DIR, "brno_elevations.json")
+OSM_OUT = os.path.join(BASE_DIR, "brno_buildings_osm.geojson")
+
+MIRRORS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://lz4.overpass-api.de/api/interpreter",
+]
+
+
+def parse_height(tags: dict) -> float:
+    h = tags.get("height")
+    if h is not None:
+        try:
+            val = float(str(h).lower().replace("m", "").strip().split(";")[0])
+            if 1.0 <= val <= 300.0:
+                return val
+        except ValueError:
+            pass
+    lv = tags.get("building:levels")
+    if lv is not None:
+        try:
+            val = float(str(lv).strip().split(";")[0]) * 3.2
+            if 2.0 <= val <= 300.0:
+                return val
+        except ValueError:
+            pass
+    return 10.0
+
+
+def fetch_elevations(coords):
+    """Batch query Open-Meteo Elevation API (Copernicus DEM 90/30m)."""
+    elevs = {}
+    batch_size = 90
+    for i in range(0, len(coords), batch_size):
+        batch = coords[i:i + batch_size]
+        lats = ",".join(f"{lat:.6f}" for lat, _ in batch)
+        lons = ",".join(f"{lon:.6f}" for _, lon in batch)
+        url = f"https://api.open-meteo.com/v1/elevation?latitude={lats}&longitude={lons}"
+        req = urllib.request.Request(url, headers={"User-Agent": "GeoLoRA-Research/1.0"})
+        data = json.loads(urllib.request.urlopen(req, timeout=30).read())
+        vals = data["elevation"]
+        for (lat, lon), el in zip(batch, vals):
+            elevs[f"{lat:.6f},{lon:.6f}"] = float(el)
+    return elevs
+
+
+def main():
+    rows = [json.loads(l) for l in open(JSON_PATH, encoding="utf-8") if l.strip()]
+    coords_set = set()
+    lats, lons = [], []
+    for r in rows:
+        la, lo = float(r["device_Lat"]), float(r["device_Lon"])
+        coords_set.add((round(la, 6), round(lo, 6)))
+        lats.append(la)
+        lons.append(lo)
+        for g in r.get("gws", []):
+            gla, glo = float(g["lat"]), float(g["lon"])
+            coords_set.add((round(gla, 6), round(glo, 6)))
+            lats.append(gla)
+            lons.append(glo)
+
+    if not os.path.exists(ELEV_OUT):
+        print(f"Fetching DEM elevations for {len(coords_set)} unique Brno coordinates...")
+        elevs = fetch_elevations(sorted(coords_set))
+        with open(ELEV_OUT, "w", encoding="utf-8") as f:
+            json.dump(elevs, f)
+        print(f"Saved {len(elevs)} elevations to {ELEV_OUT}")
+    else:
+        print(f"Already exists: {ELEV_OUT}")
+
+    if not os.path.exists(OSM_OUT):
+        pad = 0.015
+        min_lat, max_lat = min(lats) - pad, max(lats) + pad
+        min_lon, max_lon = min(lons) - pad, max(lons) + pad
+        print(f"Brno BBox: ({min_lat:.4f}, {min_lon:.4f}, {max_lat:.4f}, {max_lon:.4f})")
+        query = f'[out:json][timeout:180];(way["building"]({min_lat:.4f},{min_lon:.4f},{max_lat:.4f},{max_lon:.4f}););out geom;'
+        data = urllib.parse.urlencode({"data": query}).encode("utf-8")
+        raw = None
+        for url in MIRRORS:
+            try:
+                print(f"Querying {url}...")
+                req = urllib.request.Request(url, data=data, headers={"User-Agent": "GeoLoRA-Research/1.0"})
+                resp = urllib.request.urlopen(req, timeout=190).read()
+                raw = json.loads(resp)
+                print(f"Downloaded {len(raw.get('elements', []))} building ways")
+                break
+            except Exception as e:
+                print(f"Mirror failed ({url}): {e}")
+        if raw is None:
+            raise RuntimeError("All Overpass mirrors failed")
+
+        features = []
+        for el in raw.get("elements", []):
+            geom = el.get("geometry", [])
+            if len(geom) < 3:
+                continue
+            coords = [(pt["lon"], pt["lat"]) for pt in geom]
+            if coords[0] != coords[-1]:
+                coords.append(coords[0])
+            try:
+                poly = Polygon(coords)
+                if not poly.is_valid or poly.area == 0:
+                    continue
+            except Exception:
+                continue
+            tags = el.get("tags", {})
+            features.append({
+                "type": "Feature",
+                "geometry": mapping(poly),
+                "properties": {"osm_id": el.get("id"), "height": parse_height(tags)},
+            })
+
+        with open(OSM_OUT, "w", encoding="utf-8") as f:
+            json.dump({"type": "FeatureCollection", "features": features}, f)
+        print(f"Saved {len(features)} valid building polygons to {OSM_OUT}")
+    else:
+        print(f"Already exists: {OSM_OUT}")
+
+
+if __name__ == "__main__":
+    main()

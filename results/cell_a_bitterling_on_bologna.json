@@ -1,0 +1,62 @@
+{
+  "Bitterling YDF-RF (11 feat)": {
+    "RMSE": 3.91,
+    "MAE": 2.79,
+    "MedAE": 1.96,
+    "within_5db_pct": 82.0
+  },
+  "Bitterling k-NN (k=3, distance)": {
+    "RMSE": 4.2,
+    "MAE": 3.03,
+    "MedAE": 1.94,
+    "within_5db_pct": 79.8
+  },
+  "Bitterling k-NN (k=3, uniform)": {
+    "RMSE": 4.33,
+    "MAE": 3.09,
+    "MedAE": 2.07,
+    "within_5db_pct": 79.8
+  },
+  "Bitterling k-NN (k=7, distance)": {
+    "RMSE": 4.03,
+    "MAE": 2.95,
+    "MedAE": 2.01,
+    "within_5db_pct": 79.8
+  },
+  "Bitterling k-NN (k=7, uniform)": {
+    "RMSE": 4.14,
+    "MAE": 2.93,
+    "MedAE": 1.96,
+    "within_5db_pct": 83.1
+  },
+  "Bitterling k-NN (k=31, distance)": {
+    "RMSE": 3.99,
+    "MAE": 3.04,
+    "MedAE": 2.11,
+    "within_5db_pct": 77.0
+  },
+  "Bitterling k-NN (k=31, uniform)": {
+    "RMSE": 4.77,
+    "MAE": 3.45,
+    "MedAE": 2.59,
+    "within_5db_pct": 77.5
+  },
+  "T1: LDPL Global (OLS)": {
+    "RMSE": 4.64,
+    "MAE": 3.35,
+    "MedAE": 2.46,
+    "within_5db_pct": 75.3
+  },
+  "T1: LDPL Per-GW (OLS)": {
+    "RMSE": 4.0,
+    "MAE": 2.88,
+    "MedAE": 2.13,
+    "within_5db_pct": 83.7
+  },
+  "GeoLoRA (3-Stage: Tobit + Ridge + GP)": {
+    "RMSE": 3.77,
+    "MAE": 2.6,
+    "MedAE": 1.67,
+    "within_5db_pct": 86.0
+  }
+}

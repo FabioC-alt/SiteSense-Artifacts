@@ -1,0 +1,243 @@
+{
+  "full_spatial_block_cv": {
+    "LDPL Global (OLS)": {
+      "RMSE": 8.41,
+      "MAE": 6.78,
+      "MedAE": 6.01,
+      "within_5db_pct": 42.3
+    },
+    "LDPL Per-GW (OLS)": {
+      "RMSE": 6.73,
+      "MAE": 5.23,
+      "MedAE": 4.29,
+      "within_5db_pct": 57.0
+    },
+    "Bitterling k-NN (k=7)": {
+      "RMSE": 5.98,
+      "MAE": 4.54,
+      "MedAE": 3.53,
+      "within_5db_pct": 64.7
+    },
+    "Bitterling k-NN (k=31)": {
+      "RMSE": 6.0,
+      "MAE": 4.62,
+      "MedAE": 3.75,
+      "within_5db_pct": 63.0
+    },
+    "Bitterling YDF-RF (11 feat)": {
+      "RMSE": 5.64,
+      "MAE": 4.34,
+      "MedAE": 3.46,
+      "within_5db_pct": 65.6
+    },
+    "GeoLoRA Stage 1 (Physical)": {
+      "RMSE": 6.7,
+      "MAE": 5.22,
+      "MedAE": 4.3,
+      "within_5db_pct": 56.9
+    },
+    "GeoLoRA Stage 1+2 (+ Ridge)": {
+      "RMSE": 6.43,
+      "MAE": 4.99,
+      "MedAE": 4.07,
+      "within_5db_pct": 59.4
+    },
+    "GeoLoRA Stage 1+3 (+ GP)": {
+      "RMSE": 5.64,
+      "MAE": 4.33,
+      "MedAE": 3.46,
+      "within_5db_pct": 66.7
+    },
+    "GeoLoRA Full 3-Stage": {
+      "RMSE": 5.53,
+      "MAE": 4.23,
+      "MedAE": 3.38,
+      "within_5db_pct": 67.7,
+      "CI90_cov_pct": 86.0
+    }
+  },
+  "learning_curve": {
+    "25": {
+      "LDPL Per-GW (OLS)": {
+        "RMSE": 6.95,
+        "MAE": 5.41,
+        "MedAE": 4.43,
+        "within_5db_pct": 55.5
+      },
+      "Bitterling k-NN (k=31)": {
+        "RMSE": 9.28,
+        "MAE": 7.46,
+        "MedAE": 6.65,
+        "within_5db_pct": 37.7
+      },
+      "Bitterling YDF-RF (11 feat)": {
+        "RMSE": 7.35,
+        "MAE": 5.73,
+        "MedAE": 4.7,
+        "within_5db_pct": 52.6
+      },
+      "GeoLoRA Full 3-Stage": {
+        "RMSE": 6.87,
+        "MAE": 5.31,
+        "MedAE": 4.29,
+        "within_5db_pct": 56.7
+      }
+    },
+    "50": {
+      "LDPL Per-GW (OLS)": {
+        "RMSE": 6.85,
+        "MAE": 5.32,
+        "MedAE": 4.34,
+        "within_5db_pct": 56.3
+      },
+      "Bitterling k-NN (k=31)": {
+        "RMSE": 8.59,
+        "MAE": 6.9,
+        "MedAE": 6.11,
+        "within_5db_pct": 40.4
+      },
+      "Bitterling YDF-RF (11 feat)": {
+        "RMSE": 6.8,
+        "MAE": 5.2,
+        "MedAE": 4.12,
+        "within_5db_pct": 58.4
+      },
+      "GeoLoRA Full 3-Stage": {
+        "RMSE": 6.41,
+        "MAE": 4.95,
+        "MedAE": 3.99,
+        "within_5db_pct": 60.0
+      }
+    },
+    "100": {
+      "LDPL Per-GW (OLS)": {
+        "RMSE": 6.84,
+        "MAE": 5.36,
+        "MedAE": 4.45,
+        "within_5db_pct": 55.4
+      },
+      "Bitterling k-NN (k=31)": {
+        "RMSE": 8.2,
+        "MAE": 6.58,
+        "MedAE": 5.74,
+        "within_5db_pct": 44.0
+      },
+      "Bitterling YDF-RF (11 feat)": {
+        "RMSE": 6.73,
+        "MAE": 5.17,
+        "MedAE": 4.15,
+        "within_5db_pct": 58.4
+      },
+      "GeoLoRA Full 3-Stage": {
+        "RMSE": 6.18,
+        "MAE": 4.81,
+        "MedAE": 3.95,
+        "within_5db_pct": 60.6
+      }
+    },
+    "250": {
+      "LDPL Per-GW (OLS)": {
+        "RMSE": 6.76,
+        "MAE": 5.25,
+        "MedAE": 4.3,
+        "within_5db_pct": 57.0
+      },
+      "Bitterling k-NN (k=31)": {
+        "RMSE": 7.58,
+        "MAE": 5.98,
+        "MedAE": 5.12,
+        "within_5db_pct": 48.9
+      },
+      "Bitterling YDF-RF (11 feat)": {
+        "RMSE": 6.36,
+        "MAE": 4.92,
+        "MedAE": 3.96,
+        "within_5db_pct": 59.9
+      },
+      "GeoLoRA Full 3-Stage": {
+        "RMSE": 6.02,
+        "MAE": 4.67,
+        "MedAE": 3.81,
+        "within_5db_pct": 62.0
+      }
+    },
+    "500": {
+      "LDPL Per-GW (OLS)": {
+        "RMSE": 6.7,
+        "MAE": 5.21,
+        "MedAE": 4.29,
+        "within_5db_pct": 57.3
+      },
+      "Bitterling k-NN (k=31)": {
+        "RMSE": 6.83,
+        "MAE": 5.3,
+        "MedAE": 4.34,
+        "within_5db_pct": 56.2
+      },
+      "Bitterling YDF-RF (11 feat)": {
+        "RMSE": 6.1,
+        "MAE": 4.71,
+        "MedAE": 3.82,
+        "within_5db_pct": 62.0
+      },
+      "GeoLoRA Full 3-Stage": {
+        "RMSE": 5.71,
+        "MAE": 4.4,
+        "MedAE": 3.57,
+        "within_5db_pct": 65.4
+      }
+    },
+    "1000": {
+      "LDPL Per-GW (OLS)": {
+        "RMSE": 6.74,
+        "MAE": 5.24,
+        "MedAE": 4.31,
+        "within_5db_pct": 56.9
+      },
+      "Bitterling k-NN (k=31)": {
+        "RMSE": 6.51,
+        "MAE": 5.04,
+        "MedAE": 4.15,
+        "within_5db_pct": 58.7
+      },
+      "Bitterling YDF-RF (11 feat)": {
+        "RMSE": 5.95,
+        "MAE": 4.58,
+        "MedAE": 3.69,
+        "within_5db_pct": 63.2
+      },
+      "GeoLoRA Full 3-Stage": {
+        "RMSE": 5.55,
+        "MAE": 4.27,
+        "MedAE": 3.46,
+        "within_5db_pct": 66.6
+      }
+    },
+    "2500": {
+      "LDPL Per-GW (OLS)": {
+        "RMSE": 6.73,
+        "MAE": 5.23,
+        "MedAE": 4.28,
+        "within_5db_pct": 57.2
+      },
+      "Bitterling k-NN (k=31)": {
+        "RMSE": 6.13,
+        "MAE": 4.74,
+        "MedAE": 3.86,
+        "within_5db_pct": 62.1
+      },
+      "Bitterling YDF-RF (11 feat)": {
+        "RMSE": 5.77,
+        "MAE": 4.43,
+        "MedAE": 3.54,
+        "within_5db_pct": 65.0
+      },
+      "GeoLoRA Full 3-Stage": {
+        "RMSE": 5.54,
+        "MAE": 4.24,
+        "MedAE": 3.39,
+        "within_5db_pct": 67.1
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "full_spatial_block_cv": {
+    "RMSE": 6.01,
+    "MAE": 4.63,
+    "MedAE": 3.71,
+    "within_5db_pct": 63.1
+  },
+  "learning_curve": {
+    "25": {
+      "RMSE": 7.11,
+      "MAE": 5.56,
+      "MedAE": 4.57,
+      "within_5db_pct": 54.4
+    },
+    "100": {
+      "RMSE": 6.45,
+      "MAE": 4.99,
+      "MedAE": 4.04,
+      "within_5db_pct": 59.7
+    },
+    "500": {
+      "RMSE": 6.24,
+      "MAE": 4.81,
+      "MedAE": 3.86,
+      "within_5db_pct": 61.4
+    },
+    "2500": {
+      "RMSE": 6.12,
+      "MAE": 4.72,
+      "MedAE": 3.81,
+      "within_5db_pct": 62.2
+    }
+  }
+}

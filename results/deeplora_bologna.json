@@ -1,0 +1,8 @@
+{
+  "DeepLoRa Bi-LSTM (re-impl)": {
+    "RMSE": 3.84,
+    "MAE": 2.79,
+    "MedAE": 2.04,
+    "within_5db_pct": 83.1
+  }
+}
