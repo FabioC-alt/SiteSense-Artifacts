@@ -96,33 +96,36 @@ def prepare_brno_dataset():
     with open(ELEV_PATH, "r", encoding="utf-8") as f:
         elevs = json.load(f)
 
-    rows = [json.loads(l) for l in open(JSON_PATH, encoding="utf-8") if l.strip()]
     recs = []
-    for r in rows:
-        dlat = float(r["device_Lat"])
-        dlon = float(r["device_Lon"])
-        pos_id = f"{dlat:.6f},{dlon:.6f}"
-        for g in r.get("gws", []):
-            glat = float(g["lat"])
-            glon = float(g["lon"])
-            gid = g["gweui"]
-            rssi = float(g["rssi"])
-            dist_m = max(haversine_m(dlat, dlon, glat, glon), 1.0)
-            pl = TX_POWER_DBM - rssi
-            fspl = 20.0 * math.log10(dist_m) + 20.0 * math.log10(868.0) - 27.55
-            if pl < fspl:
+    with open(JSON_PATH, "r", encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
                 continue
-            recs.append({
-                "pos_id": pos_id,
-                "gw_id": gid,
-                "dlat": dlat,
-                "dlon": dlon,
-                "glat": glat,
-                "glon": glon,
-                "dist_m": dist_m,
-                "path_loss": pl,
-                "fspl": fspl,
-            })
+            r = json.loads(line)
+            dlat = float(r["device_Lat"])
+            dlon = float(r["device_Lon"])
+            pos_id = f"{dlat:.6f},{dlon:.6f}"
+            for g in r.get("gws", []):
+                glat = float(g["lat"])
+                glon = float(g["lon"])
+                gid = g["gweui"]
+                rssi = float(g["rssi"])
+                dist_m = max(haversine_m(dlat, dlon, glat, glon), 1.0)
+                pl = TX_POWER_DBM - rssi
+                fspl = 20.0 * math.log10(dist_m) + 20.0 * math.log10(868.0) - 27.55
+                if pl < fspl:
+                    continue
+                recs.append({
+                    "pos_id": pos_id,
+                    "gw_id": gid,
+                    "dlat": dlat,
+                    "dlon": dlon,
+                    "glat": glat,
+                    "glon": glon,
+                    "dist_m": dist_m,
+                    "path_loss": pl,
+                    "fspl": fspl,
+                })
 
     raw_df = pd.DataFrame(recs)
     # Aggregate by (pos_id, gw_id)

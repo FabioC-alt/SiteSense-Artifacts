@@ -37,7 +37,9 @@ SiteSense-Artifacts/
 ```bash
 python -m venv .venv
 source .venv/bin/activate   # On Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+# Optional on CPU-only Linux servers/VMs (avoids downloading ~5 GB CUDA wheels):
+pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+pip install --no-cache-dir -r requirements.txt
 ```
 
 ---

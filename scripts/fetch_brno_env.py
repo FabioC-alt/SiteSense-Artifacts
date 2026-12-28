@@ -71,19 +71,27 @@ def fetch_elevations(coords):
 
 
 def main():
-    rows = [json.loads(l) for l in open(JSON_PATH, encoding="utf-8") if l.strip()]
     coords_set = set()
-    lats, lons = [], []
-    for r in rows:
-        la, lo = float(r["device_Lat"]), float(r["device_Lon"])
-        coords_set.add((round(la, 6), round(lo, 6)))
-        lats.append(la)
-        lons.append(lo)
-        for g in r.get("gws", []):
-            gla, glo = float(g["lat"]), float(g["lon"])
-            coords_set.add((round(gla, 6), round(glo, 6)))
-            lats.append(gla)
-            lons.append(glo)
+    min_lat_raw, max_lat_raw = 90.0, -90.0
+    min_lon_raw, max_lon_raw = 180.0, -180.0
+    with open(JSON_PATH, "r", encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            la, lo = float(r["device_Lat"]), float(r["device_Lon"])
+            coords_set.add((round(la, 6), round(lo, 6)))
+            min_lat_raw = min(min_lat_raw, la)
+            max_lat_raw = max(max_lat_raw, la)
+            min_lon_raw = min(min_lon_raw, lo)
+            max_lon_raw = max(max_lon_raw, lo)
+            for g in r.get("gws", []):
+                gla, glo = float(g["lat"]), float(g["lon"])
+                coords_set.add((round(gla, 6), round(glo, 6)))
+                min_lat_raw = min(min_lat_raw, gla)
+                max_lat_raw = max(max_lat_raw, gla)
+                min_lon_raw = min(min_lon_raw, glo)
+                max_lon_raw = max(max_lon_raw, glo)
 
     if not os.path.exists(ELEV_OUT):
         print(f"Fetching DEM elevations for {len(coords_set)} unique Brno coordinates...")
@@ -96,8 +104,8 @@ def main():
 
     if not os.path.exists(OSM_OUT):
         pad = 0.015
-        min_lat, max_lat = min(lats) - pad, max(lats) + pad
-        min_lon, max_lon = min(lons) - pad, max(lons) + pad
+        min_lat, max_lat = min_lat_raw - pad, max_lat_raw + pad
+        min_lon, max_lon = min_lon_raw - pad, max_lon_raw + pad
         print(f"Brno BBox: ({min_lat:.4f}, {min_lon:.4f}, {max_lat:.4f}, {max_lon:.4f})")
         query = f'[out:json][timeout:180];(way["building"]({min_lat:.4f},{min_lon:.4f},{max_lat:.4f},{max_lon:.4f}););out geom;'
         data = urllib.parse.urlencode({"data": query}).encode("utf-8")
