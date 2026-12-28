@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+scripts/data/
+scripts/*.pkl
+scripts/*.npy
+scripts/*.geojson
+scripts/brno_elevations.json
+lora-bonn-ml-pathloss/
+MDPI_Data_Urban_LPWA_Measurement/

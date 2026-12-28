@@ -26,10 +26,9 @@ from sklearn.preprocessing import StandardScaler
 from shapely.geometry import LineString, Polygon, MultiPolygon, shape
 from shapely.strtree import STRtree
 
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, REPO_ROOT)
-
-from benchmarks.run_sota_comparison import load_canonical_dataset
+BASE_DIR = os.path.dirname(__file__)
+ARTIFACT_ROOT = os.path.abspath(os.path.join(BASE_DIR, ".."))
+sys.path.insert(0, BASE_DIR)
 
 K_STEPS = 20
 STRIP_HALF_WIDTH_M = 25.0  # 50m corridor strip along link
@@ -182,10 +181,11 @@ def train_predict_bilstm(seq_tr, meta_tr, y_tr, seq_te, meta_te,
 
 def run_bologna():
     print("=== Running DeepLoRa Bi-LSTM on Bologna LOPO-CV (N=178) ===")
+    from run_sota_comparison import load_canonical_dataset
     df, _ = load_canonical_dataset()
     u = df[~df["is_censored"].astype(bool)].copy().reset_index(drop=True)
 
-    b_path = os.path.join(REPO_ROOT, "clutter_analysis", "data", "bologna_buildings_ctc.geojson")
+    b_path = os.path.join(ARTIFACT_ROOT, "clutter_analysis", "data", "bologna_buildings_ctc.geojson")
     tree, polys, heights, to_xy = load_building_tree(b_path, 44.4949, 11.3426)
     seqs = extract_strip_sequences(u, "dlat", "dlon", "glat", "glon", tree, polys, heights, to_xy)
     meta = u[["log10_d", "delta_alt_asl", "gw_height_agl"]].astype(float).values
@@ -200,7 +200,7 @@ def run_bologna():
 
     st = compute_metrics(y, oof)
     print(f"Bologna DeepLoRa Bi-LSTM LOPO-CV: {st}")
-    out_p = os.path.join(REPO_ROOT, "benchmarks", "results", "deeplora_bologna.json")
+    out_p = os.path.join(ARTIFACT_ROOT, "results", "deeplora_bologna.json")
     with open(out_p, "w") as f:
         json.dump({"DeepLoRa Bi-LSTM (re-impl)": st}, f, indent=2)
     return st
@@ -208,15 +208,15 @@ def run_bologna():
 
 def run_bonn():
     print("\n=== Running DeepLoRa Bi-LSTM on Bonn 5-Fold Spatial-Block CV ===")
-    cache_bonn = os.path.join(REPO_ROOT, "benchmarks", "bonn_sota", "data", "bonn_cells_100m_features.pkl")
-    seq_cache = os.path.join(REPO_ROOT, "benchmarks", "bonn_sota", "data", "bonn_deeplora_seqs.npy")
+    cache_bonn = os.path.join(BASE_DIR, "data", "bonn_cells_100m_features.pkl")
+    seq_cache = os.path.join(BASE_DIR, "data", "bonn_deeplora_seqs.npy")
     cells = pd.read_pickle(cache_bonn)
 
     if os.path.exists(seq_cache):
         print(f"Loading cached Bonn sequences from {seq_cache}...")
         seqs = np.load(seq_cache)
     else:
-        bonn_osm = os.path.join(REPO_ROOT, "benchmarks", "bonn_sota", "data", "bonn_buildings_osm.geojson")
+        bonn_osm = os.path.join(BASE_DIR, "data", "bonn_buildings_osm.geojson")
         tree, polys, heights, to_xy = load_building_tree(bonn_osm, 50.72, 7.10)
         t0 = time.perf_counter()
         seqs = extract_strip_sequences(
@@ -258,7 +258,7 @@ def run_bonn():
         lc_res[str(n_cells)] = compute_metrics(y, oof_lc)
         print(f"  Bonn LC N_cells={n_cells}: {lc_res[str(n_cells)]}")
 
-    out_p = os.path.join(REPO_ROOT, "benchmarks", "results", "deeplora_bonn.json")
+    out_p = os.path.join(ARTIFACT_ROOT, "results", "deeplora_bonn.json")
     with open(out_p, "w") as f:
         json.dump({"full_spatial_block_cv": full_st, "learning_curve": lc_res}, f, indent=2)
     return full_st, lc_res

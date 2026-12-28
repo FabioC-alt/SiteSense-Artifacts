@@ -15,7 +15,14 @@ import urllib.request
 from shapely.geometry import Polygon, mapping
 
 BASE_DIR = os.path.dirname(__file__)
-JSON_PATH = os.path.join(BASE_DIR, "exportMessages_2019 LoRaWAN_CRA_1527_with_device_position.json")
+ARTIFACT_ROOT = os.path.abspath(os.path.join(BASE_DIR, ".."))
+_BRNO_JSON_NAME = "exportMessages_2019 LoRaWAN_CRA_1527_with_device_position.json"
+_CANDIDATES = [
+    os.path.join(ARTIFACT_ROOT, "MDPI_Data_Urban_LPWA_Measurement", _BRNO_JSON_NAME),
+    os.path.join(ARTIFACT_ROOT, "MDPI_Data_Urban_LPWA_Measurement", "data", _BRNO_JSON_NAME),
+    os.path.join(BASE_DIR, _BRNO_JSON_NAME),
+]
+JSON_PATH = next((p for p in _CANDIDATES if os.path.exists(p)), _CANDIDATES[0])
 ELEV_OUT = os.path.join(BASE_DIR, "brno_elevations.json")
 OSM_OUT = os.path.join(BASE_DIR, "brno_buildings_osm.geojson")
 

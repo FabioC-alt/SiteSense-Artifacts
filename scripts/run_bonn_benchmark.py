@@ -23,14 +23,15 @@ from shapely.geometry import LineString, Point, Polygon, MultiPolygon, shape
 from shapely.strtree import STRtree
 import ydf
 
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+BASE_DIR = os.path.dirname(__file__)
+ARTIFACT_ROOT = os.path.abspath(os.path.join(BASE_DIR, ".."))
 BONN_CSV = os.path.join(
-    REPO_ROOT, "benchmarks", "bonn_sota", "lora-bonn-ml-pathloss",
+    ARTIFACT_ROOT, "lora-bonn-ml-pathloss",
     "src", "data", "preparation", "lora_data_dbscan_reduced_x_y_pl.csv"
 )
-BONN_OSM = os.path.join(REPO_ROOT, "benchmarks", "bonn_sota", "data", "bonn_buildings_osm.geojson")
-CACHE_PKL = os.path.join(REPO_ROOT, "benchmarks", "bonn_sota", "data", "bonn_cells_100m_features.pkl")
-OUT_JSON = os.path.join(REPO_ROOT, "benchmarks", "results", "bonn_spatial_benchmark.json")
+BONN_OSM = os.path.join(BASE_DIR, "data", "bonn_buildings_osm.geojson")
+CACHE_PKL = os.path.join(BASE_DIR, "data", "bonn_cells_100m_features.pkl")
+OUT_JSON = os.path.join(ARTIFACT_ROOT, "results", "bonn_spatial_benchmark.json")
 
 ORIGIN_LAT = 50.72
 ORIGIN_LON = 7.10

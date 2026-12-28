@@ -86,6 +86,7 @@ def main():
             },
         })
 
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump({"type": "FeatureCollection", "features": features}, f)
     print(f"Saved {len(features)} valid building polygons to {OUT_PATH}")
