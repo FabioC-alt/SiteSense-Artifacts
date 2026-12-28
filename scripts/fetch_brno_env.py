@@ -8,6 +8,7 @@ benchmarks/brno_sota/fetch_brno_env.py
 3. Fetches 3D building footprints + heights for Brno from Overpass API.
 """
 
+import gc
 import json
 import os
 import urllib.parse
@@ -106,47 +107,72 @@ def main():
         pad = 0.015
         min_lat, max_lat = min_lat_raw - pad, max_lat_raw + pad
         min_lon, max_lon = min_lon_raw - pad, max_lon_raw + pad
-        print(f"Brno BBox: ({min_lat:.4f}, {min_lon:.4f}, {max_lat:.4f}, {max_lon:.4f})")
-        query = f'[out:json][timeout:180];(way["building"]({min_lat:.4f},{min_lon:.4f},{max_lat:.4f},{max_lon:.4f}););out geom;'
-        data = urllib.parse.urlencode({"data": query}).encode("utf-8")
-        raw = None
-        for url in MIRRORS:
-            try:
-                print(f"Querying {url}...")
-                req = urllib.request.Request(url, data=data, headers={"User-Agent": "GeoLoRA-Research/1.0"})
-                resp = urllib.request.urlopen(req, timeout=190).read()
-                raw = json.loads(resp)
-                print(f"Downloaded {len(raw.get('elements', []))} building ways")
-                break
-            except Exception as e:
-                print(f"Mirror failed ({url}): {e}")
-        if raw is None:
-            raise RuntimeError("All Overpass mirrors failed")
+        print(f"Brno BBox: ({min_lat:.4f}, {min_lon:.4f}, {max_lat:.4f}, {max_lon:.4f}) [3x3 tiled]")
 
-        features = []
-        for el in raw.get("elements", []):
-            geom = el.get("geometry", [])
-            if len(geom) < 3:
-                continue
-            coords = [(pt["lon"], pt["lat"]) for pt in geom]
-            if coords[0] != coords[-1]:
-                coords.append(coords[0])
-            try:
-                poly = Polygon(coords)
-                if not poly.is_valid or poly.area == 0:
-                    continue
-            except Exception:
-                continue
-            tags = el.get("tags", {})
-            features.append({
-                "type": "Feature",
-                "geometry": mapping(poly),
-                "properties": {"osm_id": el.get("id"), "height": parse_height(tags)},
-            })
+        n_grid = 3
+        lat_edges = [min_lat + (max_lat - min_lat) * i / n_grid for i in range(n_grid + 1)]
+        lon_edges = [min_lon + (max_lon - min_lon) * j / n_grid for j in range(n_grid + 1)]
+        seen_ids = set()
+        total_written = 0
 
-        with open(OSM_OUT, "w", encoding="utf-8") as f:
-            json.dump({"type": "FeatureCollection", "features": features}, f)
-        print(f"Saved {len(features)} valid building polygons to {OSM_OUT}")
+        with open(OSM_OUT, "w", encoding="utf-8") as out_f:
+            out_f.write('{"type": "FeatureCollection", "features": [\n')
+            first_feat = True
+            for i in range(n_grid):
+                for j in range(n_grid):
+                    la0, la1 = lat_edges[i], lat_edges[i + 1]
+                    lo0, lo1 = lon_edges[j], lon_edges[j + 1]
+                    query = f'[out:json][timeout:180];(way["building"]({la0:.5f},{lo0:.5f},{la1:.5f},{lo1:.5f}););out geom;'
+                    data = urllib.parse.urlencode({"data": query}).encode("utf-8")
+                    raw = None
+                    for url in MIRRORS:
+                        try:
+                            print(f"Tile ({i+1},{j+1})/({n_grid},{n_grid}) -> {url}...")
+                            req = urllib.request.Request(url, data=data, headers={"User-Agent": "GeoLoRA-Research/1.0"})
+                            resp = urllib.request.urlopen(req, timeout=190).read()
+                            raw = json.loads(resp)
+                            del resp
+                            break
+                        except Exception as e:
+                            print(f"Mirror failed ({url}): {e}")
+                    if raw is None:
+                        raise RuntimeError(f"All Overpass mirrors failed on tile ({i+1},{j+1})")
+
+                    tile_count = 0
+                    for el in raw.get("elements", []):
+                        oid = el.get("id")
+                        if oid in seen_ids:
+                            continue
+                        geom = el.get("geometry", [])
+                        if len(geom) < 3:
+                            continue
+                        coords = [(pt["lon"], pt["lat"]) for pt in geom]
+                        if coords[0] != coords[-1]:
+                            coords.append(coords[0])
+                        try:
+                            poly = Polygon(coords)
+                            if not poly.is_valid or poly.area == 0:
+                                continue
+                        except Exception:
+                            continue
+                        seen_ids.add(oid)
+                        tags = el.get("tags", {})
+                        feat = {
+                            "type": "Feature",
+                            "geometry": mapping(poly),
+                            "properties": {"osm_id": oid, "height": parse_height(tags)},
+                        }
+                        if not first_feat:
+                            out_f.write(",\n")
+                        out_f.write(json.dumps(feat))
+                        first_feat = False
+                        total_written += 1
+                        tile_count += 1
+                    print(f"  +{tile_count} buildings (total {total_written})")
+                    del raw
+                    gc.collect()
+            out_f.write("\n]}\n")
+        print(f"Saved {total_written} valid building polygons to {OSM_OUT}")
     else:
         print(f"Already exists: {OSM_OUT}")
 
